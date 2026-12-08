@@ -62,7 +62,8 @@ then change the texts, chants, the cover title in `shared/cover.tex`, the cover 
 Contributions are welcome: a new Sunday or feast, corrections to texts, pointing or chant,
 or improvements to the layout and scripts. Fork the repository, add or change a folder, check
 that both booklets build and that the page count is a multiple of 4, and open a pull request
-with the rebuilt PDFs. Please report mistakes in the texts or chant as issues.
+with the rebuilt PDFs. Every pull request is reviewed, and merged only once the maintainer
+approves it. Please report mistakes in the texts or chant as issues.
 
 Conventions: texts and translations follow [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium)
 ("Divino Afflatu - 1954"); commemorations are left out; chant follows the *Liber Usualis*
