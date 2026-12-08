@@ -1,7 +1,7 @@
 # Vespers booklets
 
 Printable booklets for sung Vespers in the traditional Roman rite, Latin with English
-alongside, following the *Divino Afflatu* rubrics (1954). They are typeset with LuaLaTeX,
+alongside. They are typeset with LuaLaTeX,
 with the Gregorian chant engraved by [Gregorio](https://gregorio-project.github.io/), and come
 out as half-letter pages imposed for saddle-stitch printing on an ordinary office printer.
 
@@ -65,8 +65,8 @@ that both booklets build and that the page count is a multiple of 4, and open a 
 with the rebuilt PDFs. Every pull request is reviewed, and merged only once the maintainer
 approves it. Please report mistakes in the texts or chant as issues.
 
-Conventions: texts and translations follow [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium)
-("Divino Afflatu - 1954"); commemorations are left out; chant follows the *Liber Usualis*
+Conventions: texts and translations follow [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium);
+commemorations are left out; chant follows the *Liber Usualis*
 (Solesmes, 1961); file and folder names are in English.
 
 ## Sources
