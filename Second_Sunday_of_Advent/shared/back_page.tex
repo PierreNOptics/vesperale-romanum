@@ -1,0 +1,18 @@
+% Back page, the same in both booklets: engraving, papal emblem, credits.
+% (ends with % so the \input line supplies the one space after it, as before)
+% Define \madeon (the build date in words) before \input-ing this file.
+\noindent
+\begin{minipage}[b][\textheight][b]{\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{missal_assumption.png}
+
+    \vspace*{\fill}
+
+    \includegraphics[height=7em,keepaspectratio]{emblem_papacy.png}\\[0.8em]
+    {\scriptsize
+    Booklet by Pierre Nicolas for Saint Gianna Oratory, ICKSP, in Tucson, AZ, USA.\\
+    Chant from \href{https://gregobase.selapa.net/}{GregoBase}, after \textit{The Liber Usualis}, Solesmes, 1961.\\
+    Translations from \href{https://www.divinumofficium.com/}{Divinum Officium}.\\
+    Design inspired by the \textit{Missel vespéral grégorien} (Éditions Sainte-Madeleine, ISBN 978-2-906972-69-8).\\
+    Made on \madeon.\par}
+\end{minipage}%

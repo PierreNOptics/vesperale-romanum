@@ -1,0 +1,307 @@
+% Vespers of the Second Sunday of Advent -- faithful's booklet (text only, psalter style)
+% Build: python3 make_booklet.py   (runs LuaLaTeX, then imposes the booklet)
+% Psalm and Magnificat texts are in ps1.tex ... ps5.tex and mag.tex.
+\documentclass[12pt,twoside]{extarticle}
+\usepackage{geometry}
+% body pages: red frame 0.2in from the edge (printer's safe margin), text 0.12in inside it
+\newcommand{\framegap}{0.2in}
+\geometry{paperwidth=5.5in,paperheight=8.5in,
+  inner=0.32in,outer=0.32in,top=0.59in,bottom=0.32in,
+  headheight=13.6pt,headsep=6pt,footskip=4.4pt}
+
+\usepackage[latin,english]{babel}
+\usepackage{ebgaramond}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amssymb}% \maltese
+\usepackage{tikz}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage{Zallman}
+\usepackage{lettrine}
+\usepackage{paracol}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Pierre Nicolas},
+  pdftitle={Dominica II Adventus Ad II Vesperas (pro fidelibus)},unicode}
+
+% ---------- symbols ----------
+\input{../shared/macros}% red, Zallman, versicle/response signs, image path
+\newcommand{\rubric}[1]{\textcolor{missalred}{#1}}
+\newcommand{\V}{\rubric{\versicle.}\ }
+\newcommand{\R}{\rubric{\response.}\ }
+% * and dagger stay glued to the preceding word (never begin a line)
+\newcommand{\glued}[1]{\unskip\nobreak\mbox{\kern0.3em\rubric{#1}}\space}
+\newcommand{\med}{\glued{*}}
+\newcommand{\flex}{\glued{\dag}}
+\newcommand{\crx}{\rubric{$\maltese$}}
+
+% ---------- running head and red frame ----------
+\newcommand{\pageframe}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[missalred,line width=0.6pt]
+      ([shift={(\framegap,\framegap)}]current page.south west) rectangle
+      ([shift={(-\framegap,-\framegap)}]current page.north east);
+  \end{tikzpicture}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[C]{\pageframe\small\rubric{\textsc{\ifodd\value{page}Ad II Vesperas\else Dominica II Adventus\fi}}}
+\fancyhead[LE,RO]{\small\thepage}
+
+% ---------- body typography ----------
+\newcommand{\bodysize}{\fontsize{10.8pt}{12.8pt}\selectfont}
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\columnratio{0.5}
+\setlength{\columnsep}{1.2em}
+\setlength{\columnseprule}{0.5pt}
+\colseprulecolor{missalred}
+\renewcommand{\LettrineTextFont}{\relax}
+\setlength{\DefaultFindent}{1pt}
+\setlength{\DefaultNindent}{0pt}
+% \dropcap{D}{ixit Dominus ...}: the rest of the first word goes in the lettrine
+% slot, the remainder of the text flows normally
+\makeatletter
+\newcommand{\dropcap}[2]{\dc@split{#1}#2 \relax}
+\def\dc@split#1#2 #3\relax{\lettrine[lines=2,loversize=0.08]{#1}{#2} #3\unskip}
+\makeatother
+
+% ---------- parallel Latin | English blocks (paracol keeps both columns level) ----------
+% \both{X}: the same material in both columns
+\newcommand{\both}[1]{#1\switchcolumn#1\switchcolumn*}
+% \twocol{Latin}{English}: one paragraph in each column
+% Neither side of a pair is split by a page break: both sides are first set in boxes to
+% measure them; if the taller one does not fit in what is left of the page, the two-column
+% block is closed and reopened on the next page, so the Latin and the English move together.
+\newsavebox{\tcboxa}
+\newsavebox{\tcboxb}
+\newlength{\tcneed}
+\newif\iftcbreak
+\makeatletter
+% \tc@ensure{height}: start a new page unless that much room is left
+\newcommand{\tc@ensure}[1]{%
+  \par
+  \global\tcbreakfalse
+  \dimen@=\pagegoal \advance\dimen@-\pagetotal
+  \ifdim\pagetotal>\z@ \ifdim#1>\dimen@ \global\tcbreaktrue \fi\fi
+  \iftcbreak\end{paracol}\newpage\begin{paracol}{2}\fi}
+\newcommand{\twocol}[2]{%
+  \setbox\tcboxa\vbox{\selectlanguage{latin}\emergencystretch=3em #1\par}%
+  \setbox\tcboxb\vbox{\emergencystretch=3em #2\par}%
+  \setlength{\tcneed}{\dimexpr\ht\tcboxa+\dp\tcboxa\relax}%
+  \ifdim\dimexpr\ht\tcboxb+\dp\tcboxb\relax>\tcneed
+    \setlength{\tcneed}{\dimexpr\ht\tcboxb+\dp\tcboxb\relax}\fi
+  \addtolength{\tcneed}{\dimexpr\baselineskip+\parskip\relax}% glue above the pair
+  \iftchead \addtolength{\tcneed}{2\baselineskip}\fi% a pending heading goes over with the pair
+  \tc@ensure{\tcneed}%
+  \iftchead \global\tcheadfalse
+    \phside{\tc@heada}\switchcolumn\phside{\tc@headb}\switchcolumn*\fi
+  \begingroup\selectlanguage{latin}\emergencystretch=3em #1\par\endgroup\switchcolumn
+  \begingroup\emergencystretch=3em #2\par\endgroup\switchcolumn*}
+% \ph only records a heading: the next pair sets it, so a heading is never left alone
+% at the foot of a page
+\newif\iftchead
+\makeatother
+\newcommand{\vs}[2]{\twocol{#1}{#2}}% indented verse
+\newcommand{\pl}[2]{\twocol{\noindent\hangindent=0.9em #1}{\noindent\hangindent=0.9em #2}}% versicles, antiphons
+\newcommand{\vsfirst}[4]{\twocol{\noindent\dropcap{#1}{#2}}{\noindent\dropcap{#3}{#4}}}% with drop initial
+% red centred heading
+\newcommand{\phside}[1]{\par\addvspace{0.45\baselineskip}{\centering\rubric{#1}\par}\nopagebreak}
+\makeatletter
+\newcommand{\ph}[2]{\gdef\tc@heada{#1}\gdef\tc@headb{#2}\global\tcheadtrue}
+\makeatother
+% vertical gap and short red separator line between parts
+\newcommand{\gap}{\both{\par\addvspace{0.35\baselineskip}}}
+\newcommand{\sepline}{\par\addvspace{0.5\baselineskip}{\centering\rubric{\rule[0.5ex]{0.3\linewidth}{0.5pt}}\par}\addvspace{0.3\baselineskip}}
+% \sep closes the two-column block, sets the two short lines across the page (each centred
+% over its column), and opens a new block: the red column rule stops at each separator and
+% starts again with the next part.
+% A separator is never left alone at the foot of a page: it needs room for itself and
+% two lines of what follows, otherwise it goes over with them.
+\newlength{\colw}
+\makeatletter
+\newcommand{\needroom}[1]{\par
+  \dimen@=\pagegoal \advance\dimen@-\pagetotal
+  \ifdim\pagetotal>\z@ \ifdim#1>\dimen@ \newpage\fi\fi}
+\newcommand{\sepout}{\needroom{\dimexpr3.3\baselineskip\relax}%
+  \setlength{\colw}{\dimexpr(\linewidth-\columnsep)/2\relax}%
+  \addvspace{0.5\baselineskip}%
+  {\noindent\makebox[\colw]{\rubric{\rule[0.5ex]{0.3\colw}{0.5pt}}}\hspace{\columnsep}%
+   \makebox[\colw]{\rubric{\rule[0.5ex]{0.3\colw}{0.5pt}}}\par}\nopagebreak
+  \addvspace{0.3\baselineskip}}
+\makeatother
+\newcommand{\sep}{\end{paracol}\sepout\begin{paracol}{2}}
+% red rubric in both columns (commemorations)
+\newcommand{\rubside}[1]{\par\addvspace{0.6\baselineskip}%
+  {\emergencystretch=3em\noindent\rubric{\small\itshape #1}\par}\addvspace{0.6\baselineskip}}
+% Like \twocol: both sides are measured first and move to the next page together
+\makeatletter
+\newcommand{\rub}[2]{%
+  \setbox\tcboxa\vbox{\rubside{\selectlanguage{latin}#1}}%
+  \setbox\tcboxb\vbox{\rubside{#2}}%
+  \setlength{\tcneed}{\dimexpr\ht\tcboxa+\dp\tcboxa\relax}%
+  \ifdim\dimexpr\ht\tcboxb+\dp\tcboxb\relax>\tcneed
+    \setlength{\tcneed}{\dimexpr\ht\tcboxb+\dp\tcboxb\relax}\fi
+  \addtolength{\tcneed}{1.2\baselineskip}% the space above and below
+  \tc@ensure{\tcneed}%
+  \rubside{\selectlanguage{latin}#1}\switchcolumn\rubside{#2}\switchcolumn*}
+\makeatother
+
+% ---------- antiphons, psalms, hymn ----------
+% \ant{number}{Latin}{English}: same space above in both columns
+\newcommand{\ant}[3]{\gap\pl{\rubric{Ant.\,#1}\ #2}{\rubric{Ant.\,#1}\ #3}}
+% \antpsalm{n}{Latin ant.}{English ant.}{Latin heading}{English heading}{file}:
+% antiphon, psalm, antiphon repeated in full without its *
+\newcommand{\nomed}{\unskip\space}
+\newcommand{\antpsalm}[6]{%
+  \ant{#1}{#2}{#3}\ph{#4}{#5}\input{#6}%
+  \let\med\nomed\ant{#1}{#2}{#3}\let\med\medstar}
+\let\medstar\med
+% numbered psalm verses (the first verse and the Gloria Patri are not numbered)
+\newcounter{psv}\globalcounter{psv}
+\newcommand{\vnum}{\rubric{\footnotesize\thepsv.}\nobreak\hskip0.3em\relax}
+\newcommand{\psv}[2]{\stepcounter{psv}\vs{\vnum#1}{\vnum#2}}
+\newcommand{\psfirst}[4]{\setcounter{psv}{1}\vsfirst{#1}{#2}{#3}{#4}}
+% hymn stanza; an English line is its own paragraph (\hl), wrapping with a hanging indent
+\newcommand{\hymnen}{\fontsize{9.8pt}{12.8pt}\selectfont}
+\newcommand{\hl}{\par\noindent\hangindent=1.6em\hangafter=1\relax}
+\newcommand{\hs}[2]{\vs{\vspace{5pt}#1}
+  {\vspace{5pt}\hymnen\rightskip=0pt plus 3em\relax\hangindent=1.6em\hangafter=1\relax #2}}
+% full-width section title
+% (outside paracol: starts a new page unless the title and four lines fit)
+\makeatletter
+\newcommand{\sect}[1]{\par
+  \dimen@=\pagegoal \advance\dimen@-\pagetotal
+  \ifdim\pagetotal>\z@ \ifdim\dimexpr6\baselineskip\relax>\dimen@ \newpage\fi\fi
+  \addvspace{0.6\baselineskip}%
+  {\centering\textsc{#1}\par}\nopagebreak\addvspace{\baselineskip}}
+\makeatother
+
+\begin{document}
+
+% =====================================================================
+% COVER -- identical to the singers' booklet
+% =====================================================================
+\newgeometry{inner=0.5in,outer=0.5in,top=0.5in,bottom=0.5in}
+\begin{titlepage}
+    \setlength{\parindent}{0pt}
+    \centering
+    \vspace{-0.2cm}
+    \input{../shared/cover}
+\end{titlepage}
+\restoregeometry
+\setcounter{page}{1}
+\bodysize
+
+% =====================================================================
+\begin{center}
+  {\large\textsc{Dominica II Adventus}}\\[0.2ex]
+  {\large\textsc{Ad II Vesperas}}\\[0.6ex]
+  {\small\textit{Second Sunday of Advent \textperiodcentered{} Second Vespers}}\\[0.8ex]
+  \rubric{\small Pater noster and Ave Maria are said in silence.}
+\end{center}
+
+\begin{paracol}{2}
+\pl{\V Deus \crx{} in adjutórium meum inténde.}
+   {\V O God, \crx{} come to my assistance.}
+\pl{\R Dómine, ad adjuvándum me festína.}
+   {\R O Lord, make haste to help me.}
+\vs{Glória Patri, et Fílio, et Spirítui Sancto.}
+   {Glory be to the Father, and to the Son, and to the Holy Ghost.}
+\vs{Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen. Allelúja.}
+   {As it was in the beginning, is now, and ever shall be, world without end. Amen. Alleluia.}
+\end{paracol}
+\sepout
+
+% ------------------------------------------------------------ Psalms
+\sect{Psalmi}
+\begin{paracol}{2}
+\antpsalm{1}{Ecce in núbibus cæli \med Dóminus véniet cum potestáte magna, allelúja.}
+            {Behold, the Lord \med cometh in the clouds of heaven with great power. Alleluia.}
+            {Psalmus 109}{Psalm 109}{ps1}
+\sep
+\antpsalm{2}{Urbs fortitúdinis \med nostræ Sion, Salvátor ponétur in ea murus et antemurále: aperíte portas, quia nobíscum Deus, allelúja.}
+            {Our Zion is a strong city, \med the Saviour will God appoint in her for walls and bulwarks; open ye the gates, for God is with us. Alleluia.}
+            {Psalmus 110}{Psalm 110}{ps2}
+\sep
+\antpsalm{3}{Ecce apparébit \med Dóminus, et non mentiétur: si moram fécerit, exspécta eum, quia véniet, et non tardábit, allelúja.}
+            {Behold, the Lord \med shall appear and not lie: though He tarry, wait for Him, because He will come and will not tarry. Alleluia.}
+            {Psalmus 111}{Psalm 111}{ps3}
+\sep
+\antpsalm{4}{Montes et colles \med cantábunt coram Deo laudem, et ómnia ligna silvárum plaudent mánibus: quóniam véniet Dóminus Dominátor in regnum ætérnum, allelúja, allelúja.}
+            {The mountains and the hills \med shall break forth before God into singing, and all the trees of the wood shall clap their hands: for the Lord the Ruler cometh, and He shall reign for ever and ever. Alleluia, alleluia.}
+            {Psalmus 112}{Psalm 112}{ps4}
+\sep
+\antpsalm{5}{Ecce Dóminus noster \med cum virtúte véniet, ut illúminet óculos servórum suórum, allelúja.}
+            {Behold, our Lord \med cometh with power, and He shall lighten the eyes of His servants. Alleluia.}
+            {Psalmus 113}{Psalm 113}{ps5}
+
+% ------------------------------------------------------------ Chapter
+\sep
+\ph{Capitulum \textperiodcentered{} \textit{Rom. 15:4.}}{Chapter \textperiodcentered{} \textit{Rom. 15:4.}}
+\vsfirst{F}{ratres: Quæcúmque scripta sunt, ad nostram doctrínam scripta sunt: ut per patiéntiam, et consolatiónem Scripturárum spem habeámus.}
+        {B}{rethren: What things soever were written, were written for our learning: that through patience and the comfort of the scriptures, we might have hope.}
+\pl{\R Deo grátias.}{\R Thanks be to God.}
+
+% ------------------------------------------------------------ Hymn
+\sep
+\ph{Hymnus}{Hymn}
+\vs{\noindent\dropcap{C}{reátor alme síderum,}\\ Ætérna lux credéntium,\\ Jesu, Redémptor ómnium,\\ Inténde votis súpplicum.}
+   {\hymnen\noindent\dropcap{B}{right builder of the heavenly poles,}\\ Eternal light of faithful souls,\\ Jesus, Redeemer of mankind,\\ Our humble prayers vouchsafe to mind.}
+\hs{\textbf{Q}ui dǽmonis ne fráudibus\\ Períret orbis, ímpetu\\ Amóris actus, lánguidi\\ Mundi medéla factus es.}
+   {\textbf{W}ho, lest the fraud of hell's black king\hl Should all men to destruction bring,\hl Didst, by an act of generous love,\hl The fainting world's physician prove.}
+\hs{\textbf{C}ommúne qui mundi nefas\\ Ut expiáres, ad crucem\\ E Vírginis sacrário\\ Intácta prodis víctima.}
+   {\textbf{W}ho, that thou mightst our ransom pay\hl And wash the stains of sin away,\hl Wouldst from a Virgin's womb proceed\hl And on the cross a victim bleed.}
+\hs{\textbf{C}ujus potéstas glóriæ,\\ Noménque cum primum sonat,\\ Et cǽlites et ínferi\\ Treménte curvántur genu.}
+   {\textbf{W}hose glorious power, whose saving name\hl No sooner any voice can frame,\hl But heaven and earth and hell agree\hl To honour them with trembling knee.}
+\hs{\textbf{T}e deprecámur, últimæ\\ Magnum diéi Júdicem,\\ Armis supérnæ grátiæ\\ Defénde nos ab hóstibus.}
+   {\textbf{T}hee, Christ, who at the latter day\hl Shalt be our Judge, we humbly pray\hl Such arms of heavenly grace to send\hl As may thy Church from foes defend.}
+\hs{\textbf{V}irtus, honor, laus, glória\\ Deo Patri cum Fílio,\\ Sancto simul Paráclito,\\ In sæculórum sǽcula.\\ Amen.}
+   {\textbf{B}e glory given and honour done\hl To God the Father and the Son\hl And to the Holy Ghost on high,\hl From age to age eternally.\hl Amen.}
+\gap
+\pl{\V Roráte, cæli, désuper, et nubes pluant justum.}
+   {\V Drop down dew, ye heavens, from above, and let the clouds rain the Just.}
+\pl{\R Aperiátur terra, et gérminet Salvatórem.}
+   {\R Let the earth be opened, and bud forth the Saviour.}
+
+% ------------------------------------------------------------ Magnificat
+\sep
+\antpsalm{}{Tu es qui ventúrus es, \med an álium exspectámus? Dícite Joánni quæ vidístis: ad lumen rédeunt cæci, mórtui resúrgunt, páuperes evangelizántur, allelúja.}
+           {Art thou he that art to come, \med or look we for another? Go and relate to John what you have seen: the blind see, the dead rise again, to the poor the gospel is preached. Alleluia.}
+           {Canticum B.\,M.\,V.}{Canticle of the B.\,V.\,M.}{mag}
+
+% ------------------------------------------------------------ Collect
+\sep
+\pl{\V Dóminus vobíscum.}{\V The Lord be with you.}
+\pl{\R Et cum spíritu tuo.}{\R And with thy spirit.}
+\ph{Oratio}{Collect}
+\pl{Orémus.}{Let us pray.}
+\vsfirst{E}{xcita, Dómine, corda nostra ad præparándas Unigéniti tui vias: ut, per ejus advéntum, purificátis tibi méntibus servíre mereámur: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.}
+        {S}{tir up our hearts, O Lord, to make ready the ways of thine Only-begotten Son, that by His coming our minds being purified, we may the more worthily give up ourselves to thy service: Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.}
+\pl{\R Amen.}{\R Amen.}
+\rub{Si quæ occúrrunt commemoratiónes, hic fiunt, ut in Próprio, cum Antíphona, Versu et Oratióne. Conclúsio oratiónis tunc dícitur post últimam tantum.}
+    {If any commemorations occur that day, they are made here, as given in the Propers, each with its antiphon, versicle and prayer. The conclusion is then said only after the last prayer.}
+
+% ------------------------------------------------------------ Conclusion
+\sep
+\pl{\V Dóminus vobíscum.}{\V The Lord be with you.}
+\pl{\R Et cum spíritu tuo.}{\R And with thy spirit.}
+\gap
+\pl{\V Benedicámus Dómino.}{\V Let us bless the Lord.}
+\pl{\R Deo grátias.}{\R Thanks be to God.}
+\gap
+\pl{\V Fidélium ánimæ per misericórdiam Dei requiéscant in pace.}
+   {\V May the souls of the faithful departed, through the mercy of God, rest in peace.}
+\pl{\R Amen.}{\R Amen.}
+\end{paracol}
+
+% =====================================================================
+% BACK PAGE -- as in the singers' booklet
+% =====================================================================
+\clearpage
+\newgeometry{inner=0.5in,outer=0.5in,top=0.5in,bottom=0.5in}
+\thispagestyle{empty}
+\newcommand{\madeon}{December 8, 2026}
+\input{../shared/back_page}
+
+\end{document}

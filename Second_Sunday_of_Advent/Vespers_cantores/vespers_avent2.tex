@@ -1,0 +1,245 @@
+\documentclass[12pt,twoside]{extarticle}
+\usepackage{geometry}
+\geometry{paperwidth=5.5in,paperheight=8.5in,inner=0.5in, outer=0.5in, top=0.5in, bottom=0.5in} % ref margin 0.5in + (1/4 / 0.91) in for "fit" printer
+
+\input imports
+
+% Psalm/canticle heading: title, then tone in small type
+\newcommand{\pshead}[2]{%
+\begin{center}
+    \textsc{#1}\\
+
+    {\fontsize{8}{10}\selectfont #2}
+\end{center}}
+\newcommand{\repeatant}{%
+\begin{center}
+    {\fontsize{8}{10}\selectfont\textit{Repeat Antiphon.}}
+\end{center}
+\vspace*{-1em}}
+\newcommand{\dominusvobiscum}{%
+{%
+\renewcommand{\psnum}{}%
+\begin{paracol}{2}
+\psverse
+  {\hspace*{-\parindent}\versicle{}. Dóminus vobíscum.}
+  {\hspace*{-\parindent}\small{\versicle{}. The Lord be with you.}}
+\psverse
+  {\hspace*{-\parindent}\response{}. Et cum spíritu tuo.}
+  {\hspace*{-\parindent}\small{\response{}. And with your spirit.}}
+\end{paracol}
+}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \setlength{\parindent}{0pt}
+    \centering
+    \input{../shared/cover}
+\end{titlepage}
+\setcounter{page}{1}
+
+\newpage
+\begin{center}
+    {\large\textsc{Dominica II Adventus\\Ad II Vesperas}}\\[1ex]
+    {\normalsize P\'ater n\'oster. Ave Mar\'ia.}
+\end{center}
+
+\setlength{\emergencystretch}{1em}
+
+\vspace{1em}
+
+\noindent\small\textbf{Tonus Festivus.}\\
+
+\subfile{Dia/dia}
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\subfile{Ps1/ant}
+
+\newpage
+\pshead{Psalmus 109.}{Tonus I. g.}
+
+\subfile{Ps1/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+\subfile{Ps2/ant}
+
+\pshead{Psalmus 110.}{Tonus VII. d.}
+
+\subfile{Ps2/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\subfile{Ps3/ant}
+
+\pshead{Psalmus 111.}{Tonus VII. a.}
+
+\subfile{Ps3/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\subfile{Ps4/ant}
+\newpage
+
+\pshead{Psalmus 112.}{Tonus I. f.}
+
+\subfile{Ps4/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\subfile{Ps5/ant}
+
+\pshead{Psalmus 113.}{Tonus III. a.}
+
+\subfile{Ps5/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\begin{center}
+    \textsc{Capitulum.} \hfill \textit{Rom. 15:4.}
+\end{center}
+\vspace*{-1em}
+{%
+\renewcommand{\psenglishsize}{\fontsize{11pt}{12pt}\selectfont}
+\renewcommand{\psnum}{}%
+\begin{paracol}{2}
+\psversell
+  {F}{ratres :}{ Quaecúmque scrípta sunt, ad nóstram doctrínam \textbf{scrí}pta sunt~:~\dag{} ut per patiéntiam, et consolatiónem \textit{Scriptu}\textbf{rá}rum,~$*$ spem habe\textbf{á}mus.}
+  {B}{rethren:}{ What things soever were written, were written for our learning: that through patience and the comfort of the scriptures, we might have hope.}
+\psverse
+  {\hspace*{-\parindent}\response{}. Deo grátias.}
+  {\hspace*{-\parindent}\small{\response{}. Thanks be to God.}}
+\end{paracol}
+}
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+\begin{center}
+    \textsc{Hymnus.}\\
+\end{center}
+
+\subfile{Hym/hymn}
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+\begin{center}
+    \textsc{Canticum Beatae Mariae Virginis.}\\
+\end{center}
+
+\subfile{Mag/ant}
+
+\pshead{Lucas 1:46-55.}{Tonus VIII. G$*$.}
+
+\subfile{Mag/ps}
+
+\repeatant
+
+%%%%%%%%%%%%%%%%%%%
+\sectionline
+%%%%%%%%%%%%%%%%%%%
+
+
+\dominusvobiscum
+
+\vspace*{0.4\baselineskip}
+\noindent\textsc{Oratio.} \hfill \textit{Collect.}\par
+\vspace*{0.1em}
+{%
+\renewcommand{\psnum}{}%
+\begin{paracol}{2}
+  \psversell
+    {O}{rémus.}{\\Excita, Dómine, corda nostra ad praeparándas Unigéniti túi vias~:~\dag{} ut, per éjus advéntum,~$*$ purificátis tíbi méntibus servíre mereámur. Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia saécula saeculórum.}
+    {L}{et us pray.}{{\small\\Stir up our hearts, O Lord, to make ready the ways of thine Only-begotten Son, that by His coming our minds being purified, we may the more worthily give up ourselves to thy service: Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end.}}
+\psverse
+  {\hspace*{-\parindent}\response{}. Amen.}
+  {\hspace*{-\parindent}\small{\response{}. Amen.}}
+\end{paracol}
+}
+
+\vspace*{0.4\baselineskip}
+
+\dominusvobiscum
+
+\vspace*{0.4\baselineskip}
+
+\noindent
+\begin{minipage}[c]{0.64\linewidth}
+    {
+    \grechangedim{annotationraise}{0.05em}{scalable}
+    \grechangestyle{initial}{\zallman\fontsize{36}{36}\selectfont}
+    \gresetlastline{justified}
+    \grechangestaffsize{15}
+    \gregorioscore{Ben/benedicamus_domino_a.gabc}
+    }
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+    \begin{itemize}[align=right,labelwidth=1.5em,labelsep=0.5em,leftmargin=0pt,itemindent=2em,listparindent=0pt,nosep,before=\vspace{-\parskip}]
+    \fontsize{10pt}{11pt}\selectfont
+    \item[\versicle{}.] Let us bless the Lord.
+    \item[\response{}.] Thanks be to God.
+    \end{itemize}
+\end{minipage}
+\vspace*{0.2em}
+{
+\gresetinitiallines{0}
+\grechangestaffsize{15}
+\gregorioscore{Ben/benedicamus_domino_b.gabc}
+}
+
+\vspace*{0.4\baselineskip}
+
+{%
+\newcommand{\vr}[1]{\mbox{#1{}.\hspace{3pt}}\ignorespaces}%
+\renewcommand{\psnum}{}%
+\begin{paracol}{2}
+\psverse
+  {\hspace*{-\parindent}\vr{\versicle{}} Fidélium ánimae per misericórdiam Dei requiéscant in pace.}
+  {\hspace*{-\parindent}\vr{\versicle{}} May the souls of the faithful departed, through the mercy of God, rest in peace.}
+\psverse
+  {\hspace*{-\parindent}\vr{\response{}} Amen.}
+  {\hspace*{-\parindent}\vr{\response{}} Amen.}
+\end{paracol}
+}
+\clearpage
+\thispagestyle{empty}
+\newcommand{\madeon}{December 7, 2026}
+\input{../shared/back_page}
+
+
+\end{document}

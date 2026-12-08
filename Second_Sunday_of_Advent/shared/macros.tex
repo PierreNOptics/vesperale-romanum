@@ -1,0 +1,17 @@
+% Macros shared by the singers' and the faithful's booklets.
+% \input after the packages (needs xcolor, graphicx and the Zallman package).
+\graphicspath{{../shared/images/}}
+\definecolor{missalred}{RGB}{200,0,0}
+\newcommand{\zallman}{\usefont{U}{Zallman}{xl}{n}}
+
+% versicle and response signs (V and R with a slash)
+\makeatletter
+\DeclareRobustCommand{\versicle}{\vers@resp{-0.1em}{V}}
+\DeclareRobustCommand{\response}{\vers@resp{0.4em}{R}}
+\newcommand{\vers@resp@sym}{\raisebox{0.2ex}{\rotatebox[origin=c]{-20}{$\m@th\rceil$}}}
+\newcommand{\vers@resp}[2]{%
+  {\ooalign{\hidewidth\kern#1\vers@resp@sym\hidewidth\cr#2\cr}}%
+}
+\makeatother
+
+\newlength{\framesize}\setlength{\framesize}{10cm}% cover ornaments

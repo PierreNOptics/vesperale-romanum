@@ -1,0 +1,242 @@
+\usepackage{enumitem}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage{tikz}
+\usepackage[autocompile]{gregoriotex}
+\usepackage{ebgaramond}
+\usepackage{Zallman}
+
+\usepackage{hyperref}
+\hypersetup{
+  pdfauthor={Pierre Nicolas},
+  pdftitle={Dominica II Adventus Ad II Vesperas},
+  unicode,
+  hidelinks
+}
+
+\usepackage{subfiles}
+
+\usepackage{lettrine}
+\renewcommand{\LettrineTextFont}{\relax}
+
+\newcommand{\psversell}[6]{%
+  \stepcounter{psverse}%
+  \begingroup
+    \emergencystretch=3em
+    \noindent\lettrine[lines=2,nindent=5pt]{\fontsize{32}{30}\selectfont #1}{#2}#3\par
+  \endgroup
+  \switchcolumn
+  \begingroup
+    \psenglishsize
+    \emergencystretch=3em
+    \noindent\lettrine[lines=2,nindent=5pt]{\fontsize{29}{27}\selectfont #4}{#5}#6\par
+  \endgroup
+  \switchcolumn*%
+}
+
+\usepackage{paracol}
+\columnratio{0.5,0.5}
+
+\newcounter{psverse}
+\globalcounter{psverse}
+
+\newlength{\psnumwd}
+\newlength{\psnumgap}
+\setlength{\psnumwd}{5pt}
+\setlength{\psnumgap}{4pt}
+
+\setlength{\parindent}{1.15em}
+\setlength{\columnsep}{1.5em}
+\setlength{\columnseprule}{0.4pt}
+
+\newcommand{\psnum}{%
+  \makebox[\psnumwd][r]{\thepsverse}.%
+  \nobreak\hskip\psnumgap\relax
+}
+
+\newcommand{\psenglishsize}{\fontsize{10pt}{11pt}\selectfont}
+
+% A psalm verse, Latin left and English right. Neither side may be split by a page
+% break: if the taller of the two does not fit, the two-column block is closed (so the
+% column rule stops at the last verse, not at the foot of the page) and reopened on
+% the next page, so both halves of the verse move over together.
+\newsavebox{\psboxa}
+\newsavebox{\psboxb}
+\newlength{\psneed}
+\newif\ifpsbreak
+\makeatletter
+\newcommand{\psverse}[2]{%
+  \stepcounter{psverse}%
+  \setbox\psboxa\vbox{\emergencystretch=3em \indent\psnum #1\par}%
+  \setbox\psboxb\vbox{\psenglishsize\emergencystretch=3em \indent\psnum #2\par}%
+  \setlength{\psneed}{\ht\psboxa}\addtolength{\psneed}{\dp\psboxa}%
+  \ifdim\dimexpr\ht\psboxb+\dp\psboxb\relax>\psneed
+    \setlength{\psneed}{\dimexpr\ht\psboxb+\dp\psboxb\relax}\fi
+  \addtolength{\psneed}{\dimexpr\baselineskip+\parskip\relax}% glue above the verse
+  \par
+  \global\psbreakfalse
+  \dimen@=\pagegoal \advance\dimen@-\pagetotal
+  \ifdim\pagetotal>\z@ \ifdim\psneed>\dimen@ \global\psbreaktrue \fi\fi
+  \ifpsbreak\end{paracol}\newpage\begin{paracol}{2}\fi
+  \begingroup
+    \emergencystretch=3em \interlinepenalty=10000
+    \indent\psnum #1\par
+  \endgroup
+  \switchcolumn
+  \begingroup
+    \psenglishsize
+    \emergencystretch=3em \interlinepenalty=10000
+    \indent\psnum #2\par
+  \endgroup
+  \switchcolumn*%
+}
+\makeatother
+
+\newcommand{\psfull}[1]{%
+  \stepcounter{psverse}%
+  {\interlinepenalty=10000 \indent\psnum #1\par}%
+}
+
+
+\newcommand{\sectionline}{%
+  \noindent
+  \begin{center}
+    \resizebox{0.5\linewidth}{1ex}{%
+      \begin{tikzpicture}
+        \node  (C) at (0,0) {};
+        \node (D) at (9,0) {};
+        \path (C) to [ornament=85] (D);
+      \end{tikzpicture}
+    }%
+  \end{center}
+}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{ifthen}
+
+\newcommand{\pagenumheight}{1.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancyfoot[C]{%
+  \raisebox{%
+    \dimexpr \pagenumheight - \paperheight + 1in + \voffset + \topmargin
+      + \headheight + \headsep + \textheight + \footskip\relax
+  }[0pt][0pt]{%
+    \ifthenelse{\equal{\thepage}{\pageref{LastPage}}}{}{\thepage}%
+  }%
+}
+
+\usetikzlibrary{calc}
+
+% Page frame: a corner piece (ornament_img.png) in each corner and a pgfornament
+% along each edge. \ornamentvgap/\ornamenthgap inset the whole frame from the page
+% edges (0pt here; print_frame.tex sets them, and scales the sizes below).
+\newlength{\ornamentsize}
+\setlength{\ornamentsize}{3.5cm}
+\newlength{\edgegapH}
+\setlength{\edgegapH}{0.5cm}
+\newlength{\edgegapV}
+\setlength{\edgegapV}{-1.0cm}
+\newlength{\edgeinsetH}
+\setlength{\edgeinsetH}{0.17cm}
+\newlength{\edgeinsetV}
+\setlength{\edgeinsetV}{0.26cm}
+\newcommand{\ornamentfile}{ornament_img.png}
+\newcommand{\edgenum}{88}
+\newlength{\ornamentvgap}
+\newlength{\ornamenthgap}
+
+\newlength{\edgeoffsetH}
+\newlength{\edgeoffsetV}
+\newlength{\spanH}% length of the top/bottom edges between the corner pieces
+\newlength{\spanV}% same for the sides
+\newlength{\sidescroll}
+
+% Edge ornaments. The middle scroll keeps its size; only the thin line on each side
+% of it is stretched or shortened (lengthwise), so every edge ornament ends the same
+% distance (\edgegap) from the corner pieces:
+%   left/right: one per side, scroll at half of \sidescroll (its size when there were
+%               two per side), spanning \sidefill of the side;
+%   top/bottom: scroll at its usual size, line shortened to leave the same gap.
+\newcommand{\sidefill}{0.85}
+\newlength{\edgegap}
+\newlength{\edgegapTB}
+\newlength{\ornW}
+\newlength{\ornL}
+\newcommand{\stretchedornament}[2]{% #1 = ornament width (sets the scroll size), #2 = total length
+  \pgfmathsetlength{\ornW}{#1}\pgfmathsetlength{\ornL}{#2}%
+  \pgfmathsetlengthmacro{\orna}{0.28*\ornW}% where the thin line meets the scroll
+  \pgfmathsetmacro{\ornf}{(0.5*\ornL-\orna)/(0.5*\ornW-\orna)}%
+  \begin{scope}
+    \clip (-\orna-0.2pt,-1cm) rectangle (\orna+0.2pt,1cm);
+    \node[inner sep=0pt, transform shape] at (0,0) {\pgfornament[width=\ornW]{\edgenum}};
+  \end{scope}
+  \foreach \ornsign in {1,-1}{%
+    \begin{scope}[xscale=\ornsign]
+      \begin{scope}[shift={({\orna*(1-\ornf)},0)}, xscale=\ornf]
+        \clip (\orna,-1cm) rectangle ({0.5*\ornW+10pt},1cm);
+        \node[inner sep=0pt, transform shape] at (0,0) {\pgfornament[width=\ornW]{\edgenum}};
+      \end{scope}
+    \end{scope}}%
+}
+
+\newcommand{\ornamentframe}{%
+  \setlength{\edgeoffsetH}{\dimexpr\ornamentsize+\edgegapH\relax}%
+  \setlength{\edgeoffsetV}{\dimexpr\ornamentsize+\edgegapV\relax}%
+  \setlength{\spanH}{\dimexpr\paperwidth-2\ornamenthgap-2\edgeoffsetH\relax}%
+  \setlength{\spanV}{\dimexpr\paperheight-2\ornamentvgap-2\edgeoffsetV\relax}%
+  \setlength{\sidescroll}{0.7\spanV}%
+  \begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0pt}]
+
+    \coordinate (pNW) at ($(current page.north west)+(\ornamenthgap,-\ornamentvgap)$);
+    \coordinate (pNE) at ($(current page.north east)+(-\ornamenthgap,-\ornamentvgap)$);
+    \coordinate (pSW) at ($(current page.south west)+(\ornamenthgap,\ornamentvgap)$);
+    \coordinate (pSE) at ($(current page.south east)+(-\ornamenthgap,\ornamentvgap)$);
+
+    \node[anchor=north west] at (pNW)
+      {\includegraphics[width=\ornamentsize]{\ornamentfile}};
+    \node[anchor=north east] at (pNE)
+      {\reflectbox{\includegraphics[width=\ornamentsize]{\ornamentfile}}};
+    \node[anchor=south west] at (pSW)
+      {\scalebox{1}[-1]{\includegraphics[width=\ornamentsize]{\ornamentfile}}};
+    \node[anchor=south east] at (pSE)
+      {\scalebox{-1}[-1]{\includegraphics[width=\ornamentsize]{\ornamentfile}}};
+
+    \coordinate[shift={( \edgeoffsetH,-\edgeinsetH)}] (TL) at (pNW);
+    \coordinate[shift={(-\edgeoffsetH,-\edgeinsetH)}] (TR) at (pNE);
+    \coordinate[shift={(-\edgeoffsetH, \edgeinsetH)}] (BR) at (pSE);
+    \coordinate[shift={( \edgeoffsetH, \edgeinsetH)}] (BL) at (pSW);
+
+    \coordinate[shift={( \edgeinsetV,-\edgeoffsetV)}] (LT) at (pNW);
+    \coordinate[shift={( \edgeinsetV, \edgeoffsetV)}] (LB) at (pSW);
+    \coordinate[shift={(-\edgeinsetV,-\edgeoffsetV)}] (RT) at (pNE);
+    \coordinate[shift={(-\edgeinsetV, \edgeoffsetV)}] (RB) at (pSE);
+
+    \pgfmathsetlength{\edgegap}{(1-\sidefill)*\spanV/2}%
+    % the corner pieces reach further along the top/bottom than down the sides, so the
+    % top/bottom lines run 0.156 corner-widths further to leave the same visible gap
+    \pgfmathsetlength{\edgegapTB}{\edgegap-0.156*\ornamentsize}%
+    \begin{scope}[shift={($(TL)!0.5!(TR)$)}]
+      \stretchedornament{\spanH}{\spanH-2*\edgegapTB}\end{scope}
+    \begin{scope}[shift={($(BL)!0.5!(BR)$)}]
+      \stretchedornament{\spanH}{\spanH-2*\edgegapTB}\end{scope}
+
+    \begin{scope}[shift={($(RT)!0.5!(RB)$)}, rotate=-90]
+      \stretchedornament{0.5*\sidescroll}{\sidefill*\spanV}\end{scope}
+    \begin{scope}[shift={($(LB)!0.5!(LT)$)}, rotate=90]
+      \stretchedornament{0.5*\sidescroll}{\sidefill*\spanV}\end{scope}
+
+  \end{tikzpicture}%
+}
+
+% \noframe (defined on the command line by make_booklet.py) builds the pages without the frame
+\fancyhead[C]{%
+  \ifdefined\noframe\else\ifthenelse{\equal{\thepage}{\pageref{LastPage}}}{}{%
+    \makebox[0pt][l]{\ornamentframe}}\fi%
+}
+
+\usepackage{xcolor}
+\input{../shared/macros}% red, Zallman, versicle/response signs, image path
