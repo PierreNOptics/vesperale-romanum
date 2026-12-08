@@ -27,8 +27,9 @@
 % ---------- symbols ----------
 \input{../shared/macros}% red, Zallman, versicle/response signs, image path
 \newcommand{\rubric}[1]{\textcolor{missalred}{#1}}
-\newcommand{\V}{\rubric{\versicle.}\ }
-\newcommand{\R}{\rubric{\response.}\ }
+% fixed (non-stretching) space after V./R., so a justified line never widens it
+\newcommand{\V}{\rubric{\versicle.}\nobreak\hskip\fontdimen2\font\relax}
+\newcommand{\R}{\rubric{\response.}\nobreak\hskip\fontdimen2\font\relax}
 % * and dagger stay glued to the preceding word (never begin a line)
 \newcommand{\glued}[1]{\unskip\nobreak\mbox{\kern0.3em\rubric{#1}}\space}
 \newcommand{\med}{\glued{*}}
