@@ -1,4 +1,6 @@
-# Vespers booklets
+# Vesperale Romanum
+
+*Traditional Latin Vespers booklets, with Gregorian chant and English translation.*
 
 Printable booklets for sung Vespers in the traditional Roman rite, Latin with English
 alongside. They are typeset with LuaLaTeX,
