@@ -18,6 +18,26 @@ feast; inside it, two booklets share one `shared/` folder:
 Ready-to-print PDFs are in each booklet folder: `*_booklet.pdf` is imposed two pages per
 letter sheet, `*_print.pdf` / `vespers_*.pdf` have one page per page.
 
+## How to print a booklet
+
+No software is needed: open the `*_booklet.pdf` of the booklet you want
+(for example `Advent/Second_Sunday_of_Advent/Vespers_cantores/vespers_avent2_booklet.pdf`).
+The pages are already in the right order and orientation.
+
+1. **Paper:** US Letter (8.5 × 11 in), loaded normally.
+2. **Size:** print at **100 % / "Actual size"**. Turn off "Fit to page", "Shrink" and
+   "Booklet" options in the print dialog; the PDF is already laid out as a booklet, with a
+   white margin the printer can handle. On A4 paper, choose "Fit to page" instead.
+3. **Double-sided:** turn on two-sided printing and choose **flip on the long edge**.
+   (If your printer cannot print double-sided, print the odd pages, put the stack back
+   in the tray, and print the even pages.)
+4. **Fold:** keep the sheets in the order they come out, and fold the whole stack in half
+   (the first sheet, with the cover, on the outside).
+5. **Bind:** put two staples along the fold (a long-reach stapler makes it easy), or simply
+   leave the sheets folded.
+
+Print one copy first to check the page order, then print the rest.
+
 Available so far:
 
 - Advent: Second Sunday of Advent.
@@ -55,7 +75,7 @@ cd Advent/Second_Sunday_of_Advent/Vespers_faithful
 python3 make_booklet.py                  # vespers_avent2_faithful.pdf and vespers_avent2_faithful_booklet.pdf
 ```
 
-Print the `_booklet.pdf` files at 100 % ("Actual size"), double-sided, flipping on the long edge.
+Then print the `_booklet.pdf` as described in "How to print a booklet" above.
 
 ## Adding a Sunday
 
