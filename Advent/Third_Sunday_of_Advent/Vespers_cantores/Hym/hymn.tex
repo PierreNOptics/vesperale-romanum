@@ -1,0 +1,85 @@
+\documentclass[../vespers_avent3.tex]{subfiles}
+\begin{document}
+
+\newcommand{\hymnenum}[1]{\begin{enumerate}[label=\arabic*.,align=right,labelwidth=1.5em,labelsep=0.5em,leftmargin=0pt,itemindent=2em,listparindent=0pt,topsep=0pt,itemsep=3pt,nosep,before=\vspace{-\parskip},start=#1]}
+
+{%
+\noindent
+\begin{minipage}[c]{0.64\linewidth}
+    {%
+    \gresetlastline{justified}
+    \grechangedim{annotationraise}{0.0em}{scalable}
+    \grechangestyle{initial}{\zallman\fontsize{36}{36}\selectfont}
+    \gregorioscore{Hym/creator_alme_siderum_a.gabc}
+    }
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+    \hymnenum{1}
+      \fontsize{9.5pt}{10.5pt}\selectfont
+      \item Bright builder of the heavenly poles, Eternal light of faithful souls, Jesus, Redeemer of mankind, Our humble prayers vouchsafe to mind.
+      \item Who, lest the fraud of hell's black king Should all men to destruction bring, Didst, by an act of generous love, The fainting world's physician prove.
+      \item Who, that thou mightst our ransom pay And wash the stains of sin away, Wouldst from a Virgin's womb proceed And on the cross a victim bleed.
+      \item Whose glorious power, whose saving name No sooner any voice can frame, But heaven and earth and hell agree To honour them with trembling knee.
+    \end{enumerate}
+\end{minipage}
+
+\vspace*{0.2em}
+\gresetinitiallines{0}
+\gregorioscore{Hym/creator_alme_siderum_b.gabc}
+}
+
+\newpage
+
+{%
+\gresetinitiallines{0}
+\noindent
+\begin{minipage}[c]{0.64\linewidth}
+    {%
+    \gresetlastline{justified}
+    \gregorioscore{Hym/creator_alme_siderum_c.gabc}
+    }
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+    \hymnenum{5}
+      \fontsize{9.5pt}{10.5pt}\selectfont
+      \item Thee, Christ, who at the latter day Shalt be our Judge, we humbly pray Such arms of heavenly grace to send As may thy Church from foes defend.
+      \item Be glory given and honour done To God the Father and the Son And to the Holy Ghost on high, From age to age eternally. Amen.
+    \end{enumerate}
+\end{minipage}
+
+\vspace*{0.2em}
+\gregorioscore{Hym/creator_alme_siderum_d.gabc}
+}
+
+\vspace*{1em}
+
+{%
+\gresetinitiallines{0}
+\newsavebox{\gsV}\newsavebox{\gsR}\newlength{\gsW}%
+% versicle text in the score, response text set one line below under the same note
+\newcommand{\gs}[2]{\sbox{\gsV}{#1}\sbox{\gsR}{#2}%
+  \setlength{\gsW}{\ifdim\wd\gsV>\wd\gsR \wd\gsV\else\wd\gsR\fi}%
+  \hbox to \gsW{\usebox{\gsV}\hss}\llap{\hbox to \gsW{\smash{\raisebox{-1.2em}{\usebox{\gsR}}}\hss}}}%
+\grechangedim{interwordspacetext}{0.25em}{scalable}%
+\noindent
+\begin{minipage}[c]{0.66\linewidth}
+    {%
+    \gresetlastline{justified}
+    \gregorioscore{Hym/resp_a.gabc}%
+    \vspace*{1.2em}
+    }
+\end{minipage}\hfill
+\begin{minipage}[c]{0.31\linewidth}
+    \begin{itemize}[align=right,labelwidth=1.5em,labelsep=0.5em,leftmargin=0pt,itemindent=2em,listparindent=0pt,nosep,before=\vspace{-\parskip}]
+    \fontsize{9.5pt}{10.5pt}\selectfont
+    \item[\versicle{}.] Drop down dew, ye heavens, from above, and let the clouds rain the Just.
+    \item[\response{}.] Let the earth be opened, and bud forth the Saviour.
+    \end{itemize}
+\end{minipage}
+
+\vspace*{0.3em}
+{\gresetlastline{ragged}\gregorioscore{Hym/resp_b.gabc}}%
+\vspace*{1.2em}
+}
+
+\end{document}

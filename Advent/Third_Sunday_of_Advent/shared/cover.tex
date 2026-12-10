@@ -1,0 +1,21 @@
+% Cover body, the same in both booklets (each booklet wraps it in its titlepage).
+% (ends with % so the \input line supplies the one space after it, as before)
+    \makebox[\textwidth][c]{%
+    \begin{tikzpicture}
+        \node[inner sep=6pt, align=center] (text) at (0,0)
+            {\huge\textsc{On The Third Sunday Of}\\[0.5em]
+             {\zallman\fontsize{40}{44}\selectfont ADVENT}\\[0.5em]
+             \huge\textsc{At Second Vespers}};
+        \node[anchor=north] at (text.south)
+            {\pgfornament[width=0.5*\framesize]{75}};
+        \node[anchor=south] at (text.north)
+            {\pgfornament[width=0.5*\framesize,symmetry=h]{75}};
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.5cm}   % space between the last ornament and the picture
+
+    \includegraphics[height=0.52\textheight,keepaspectratio]{kingdavid.png}
+
+    \vspace*{0.5em}
+    { \textcolor{missalred}{\small\textit{Please leave the booklet inside the church.}}}%

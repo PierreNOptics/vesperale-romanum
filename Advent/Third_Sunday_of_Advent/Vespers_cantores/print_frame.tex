@@ -1,0 +1,26 @@
+% The ornament frame alone, inset by the same white border on all four sides,
+% one page per page of the booklet. make_booklet.py lays it over the shrunk
+% frame-less pages (NAME_content.pdf). Border and scale are set there.
+\documentclass[12pt,twoside]{extarticle}
+\usepackage{geometry}
+\geometry{paperwidth=5.5in,paperheight=8.5in,inner=0.5in,outer=0.5in,top=0.5in,bottom=0.5in}
+\input imports
+\providecommand{\border}{0.35in}
+\providecommand{\framescale}{0.873}
+\providecommand{\npages}{16}
+% inset the frame and shrink it with the pages (imports.tex derives the rest)
+\setlength{\ornamentvgap}{\border}
+\setlength{\ornamenthgap}{\border}
+\setlength{\ornamentsize}{\framescale\ornamentsize}
+\setlength{\edgegapH}{\framescale\edgegapH}
+\setlength{\edgegapV}{\framescale\edgegapV}
+\setlength{\edgeinsetH}{\framescale\edgeinsetH}
+\setlength{\edgeinsetV}{\framescale\edgeinsetV}
+\fancyfoot[C]{}
+\begin{document}
+\thispagestyle{empty}\mbox{}\newpage
+\setcounter{page}{1}
+\count255=2
+\loop\ifnum\count255<\npages \mbox{}\newpage\advance\count255 by 1 \repeat
+\thispagestyle{empty}\mbox{}
+\end{document}

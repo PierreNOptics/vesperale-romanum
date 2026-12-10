@@ -40,22 +40,23 @@ Print one copy first to check the page order, then print the rest.
 
 Available so far:
 
-- Advent: Second Sunday of Advent.
+- Advent: Second and Third Sundays of Advent.
 
 ```
 Advent/
-└── Second_Sunday_of_Advent/
-    ├── shared/                  used by both booklets
-    │   ├── images/              cover (kingdavid.png), back page (missal_assumption.png, emblem_papacy.png)
-    │   ├── macros.tex           red colour, Zallman, versicle/response signs, image path
-    │   ├── cover.tex            cover title, ornaments, picture, "Please leave the booklet…"
-    │   ├── back_page.tex        engraving, papal emblem, credits ("Made on \madeon")
-    │   └── booklet_tools.py     padding to a multiple of 4 + 2-up imposition (keeps metadata and links)
-    ├── Vespers_cantores/        singers' booklet: chant (Gregorio .gabc), pointed psalms, English beside
-    │   ├── vespers_avent2.tex, imports.tex, print_frame.tex, make_booklet.py, ornament_img.png
-    │   └── Dia/ Ps1–Ps5/ Hym/ Mag/ Ben/   one folder per office part (.gabc + .tex)
-    └── Vespers_faithful/        faithful's booklet: text only, psalter style
-        └── vespers_avent2_faithful.tex, ps1–ps5.tex, mag.tex, make_booklet.py
+├── Second_Sunday_of_Advent/
+│   ├── shared/                  used by both booklets
+│   │   ├── images/              cover (kingdavid.png), back page (missal_assumption.png, emblem_papacy.png)
+│   │   ├── macros.tex           red colour, Zallman, versicle/response signs, image path
+│   │   ├── cover.tex            cover title, ornaments, picture, "Please leave the booklet…"
+│   │   ├── back_page.tex        engraving, papal emblem, credits ("Made on \madeon")
+│   │   └── booklet_tools.py     padding to a multiple of 4 + 2-up imposition (keeps metadata and links)
+│   ├── Vespers_cantores/        singers' booklet: chant (Gregorio .gabc), pointed psalms, English beside
+│   │   ├── vespers_avent2.tex, imports.tex, print_frame.tex, make_booklet.py, ornament_img.png
+│   │   └── Dia/ Ps1–Ps5/ Hym/ Mag/ Ben/   one folder per office part (.gabc + .tex)
+│   └── Vespers_faithful/        faithful's booklet: text only, psalter style
+│       └── vespers_avent2_faithful.tex, ps1–ps5.tex, mag.tex, make_booklet.py
+└── Third_Sunday_of_Advent/      same layout (vespers_avent3…)
 ```
 
 ## Building (LuaLaTeX, with EB Garamond, Zallman and gregoriotex installed; Python with pypdf)
