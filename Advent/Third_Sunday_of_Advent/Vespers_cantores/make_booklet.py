@@ -39,7 +39,8 @@ single = new_writer(content)
 for c, f in zip(content.pages, frame):
     page = PageObject.create_blank_page(width=W, height=H)
     place(page, c, Transformation().scale(SCALE).translate(dx, dy))
-    page.merge_page(f)
+    if c.extract_text().strip():
+        page.merge_page(f)   # no frame on a blank page
     single.add_page(page)
 with open(NAME + "_print.pdf", "wb") as fh:
     single.write(fh)
